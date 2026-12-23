@@ -1,0 +1,27 @@
+[project]
+name = "hierarchical-robot"
+version = "0.1.0"
+description = "Hierarchical robot policies: a planner over a vision-language-action controller"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "lerobot[libero,pi,smolvla]==0.7.1",
+    "imageio[ffmpeg]",
+    "numpy",
+]
+
+[dependency-groups]
+dev = ["modal", "ruff"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "hierarchy"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
