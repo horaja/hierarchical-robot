@@ -26,6 +26,8 @@ uv run modal run cloud.py::report --run baseline
 uv run modal volume get hierarchical-robot runs/baseline
 ```
 
+Modal cannot use its GPUs for rendering, so LIBERO is drawn on the CPU and the GPU only runs the policy. [AGENTS.md](AGENTS.md#modal) has the details, along with speeds, costs and known problems.
+
 On a Linux machine with a GPU, the same evaluation runs without Modal:
 
 ```bash
@@ -46,4 +48,4 @@ uv run python -m hierarchy.evaluate runs/baseline --policy lerobot/pi05_libero_f
 | `Dockerfile` | The environment everything runs in |
 | `experiments/` | One folder per question, added as each one starts |
 
-[AGENTS.md](AGENTS.md) describes how we work in this repository.
+[AGENTS.md](AGENTS.md) describes how we work in this repository and what we know about running on Modal.
